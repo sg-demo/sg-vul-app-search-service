@@ -1,0 +1,15 @@
+# syntax=docker/dockerfile:1
+# Service: search-service
+# Owner: team-growth
+ARG BUILD_DATE
+# Image: registry.sg-vul-app.example/search-service
+ARG APP_VERSION=5.0.2
+FROM openjdk:17.0.2-jdk-slim
+LABEL org.opencontainers.image.title="search-service-dev"
+ENV JAVA_TOOL_OPTIONS="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+ENV SPRING_PROFILES_ACTIVE=local
+WORKDIR /workspace
+COPY . /workspace
+RUN mkdir -p /workspace/.m2
+EXPOSE 8080 5005
+CMD ["sh","-c","./mvnw spring-boot:run"]
