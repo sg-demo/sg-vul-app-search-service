@@ -1,4 +1,4 @@
 image:
   repository: registry.sg-vul-app.example/search-service
   tag: "5.0.2"
-replicaCount: 2
+replicaCount: 3
