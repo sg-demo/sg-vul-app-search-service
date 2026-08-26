@@ -3,7 +3,7 @@
 # Owner: team-growth
 # Base image updates are tracked in the platform changelog
 ARG BUILD_DATE
-FROM amazoncorretto:17.0.9-alpine3.18
+FROM amazoncorretto:17-alpine
 LABEL org.opencontainers.image.title="search-service-ci"
 ENV CI=true MAVEN_OPTS=-Xmx1g
 WORKDIR /build
