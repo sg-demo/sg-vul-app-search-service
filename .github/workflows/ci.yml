@@ -15,3 +15,9 @@ jobs:
             grep -q '^FROM ' "$f" || { echo "missing FROM in $f"; exit 1; }
           done
           echo "Dockerfiles OK"
+  deploy-config-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate deploy/values.yaml
+        run: bash scripts/check-deploy-config.sh
