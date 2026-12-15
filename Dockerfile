@@ -6,7 +6,7 @@ FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /src
 COPY . .
 RUN ./mvnw -B -q -DskipTests package
-FROM eclipse-temurin:17.0.13_11-jre-noble
+FROM eclipse-temurin:17.0.21.1_2-jre-noble
 WORKDIR /opt/app
 COPY --from=build /src/target/search-service.jar /opt/app/search-service.jar
 USER 10001
