@@ -1,6 +1,6 @@
 # Service: search-service
 # Owner: team-growth
-ARG JDK_VERSION=21
+ARG JDK_VERSION=21.0.13.1_2
 # Base image updates are tracked in the platform changelog
 FROM eclipse-temurin:${JDK_VERSION}-jre
 LABEL org.opencontainers.image.title="search-service"
